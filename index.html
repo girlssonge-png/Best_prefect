@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>School Prefect Voting</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600&display=swap');
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  header {
+    width: 100%;
+    background: #4056a1;
+    padding: 20px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(64, 86, 161, 0.3);
+    margin-bottom: 30px;
+  }
+
+  .container {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    width: 360px;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #333;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 2px solid #d1d9e6;
+    border-radius: 10px;
+    outline-offset: 2px;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+  }
+  input[type="text"]:focus {
+    border-color: #4056a1;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .buttons button {
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: #4056a1;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(64, 86, 161, 0.3);
+    transition: background-color 0.25s ease;
+  }
+  .buttons button:hover {
+    background: #2c3e70;
+  }
+
+  #message {
+    margin-top: 25px;
+    font-weight: 700;
+    color: #4056a1;
+    min-height: 1.4em;
+  }
+</style>
+</head>
+<body>
+
+<header>School Prefect Voting</header>
+
+<div class="container">
+  <label for="serial">Enter Your Serial Number</label>
+  <input type="text" id="serial" placeholder="Student Serial Number" />
+
+  <label>Choose Your Prefect</label>
+  <div class="buttons">
+    <button onclick="vote(0)">Eunice Zambi</button>
+    <button onclick="vote(1)">Farhat Feisal</button>
+    <button onclick="vote(2)">Janeth Juliano</button>
+    <button onclick="vote(3)">Herieth Nyenza</button>
+    <button onclick="vote(4)">Jenifer Sanga</button>
+  </div>
+
+  <p id="message"></p>
+</div>
+
+<script>
+  const candidates = [
+    "Eunice Zambi",
+    "Farhat Feisal",
+    "Janeth Juliano",
+    "Herieth Nyenza",
+    "Jenifer Sanga"
+  ];
+
+  let votes = JSON.parse(localStorage.getItem("votes")) || [0,0,0,0,0];
+  let voters = JSON.parse(localStorage.getItem("voters")) || [];
+
+  function vote(index) {
+    const serialInput = document.getElementById("serial");
+    const message = document.getElementById("message");
+    const serial = serialInput.value.trim();
+
+    if (serial === "") {
+      message.style.color = "red";
+      message.textContent = "Please enter your serial number!";
+      return;
+    }
+
+    if (voters.includes(serial)) {
+      message.style.color = "red";
+      message.textContent = "This serial number has already voted!";
+      return;
+    }
+
+    votes[index]++;
+    voters.push(serial);
+
+    localStorage.setItem("votes", JSON.stringify(votes));
+    localStorage.setItem("voters", JSON.stringify(voters));
+
+    message.style.color = "#2ecc71"; // green
+    message.textContent = "Vote submitted successfully! Thank you.";
+
+    serialInput.value = ""; // clear input
+  }
+</script>
+
+</body>
+</html>
